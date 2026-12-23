@@ -1,0 +1,7 @@
+{
+  "name": "employee-management",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": { "build": "tsc", "start": "tsc && npx --yes serve@14.2.4 ." },
+  "devDependencies": { "typescript": "5.9.3" }
+}

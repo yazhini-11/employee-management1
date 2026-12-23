@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lafeatte Tech | Employee Management</title><link rel="stylesheet" href="styles/style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="leaves" aria-hidden="true"><span>🍃</span><span>🌿</span><span>🍃</span><span>🌿</span><span>🍃</span><span>🌿</span></div>
+  <h1>Lafeatte Tech 🍃</h1><p>Employee Management System</p>
+  <div class="stats">
+    <div><strong id="stat-count">0</strong>Employees</div>
+    <div><strong id="stat-departments">0</strong>Departments</div>
+    <div><strong id="stat-salary">₹0</strong>Total salary</div>
+  </div>
+</header>
+<main>
+  <section class="card">
+    <h2 id="form-title">Add employee</h2>
+    <form id="form" class="grid" novalidate>
+      <label>Employee ID<input id="id"></label>
+      <label>Name<input id="name"></label>
+      <label>Role<input id="role"></label>
+      <label>Department<select id="department"><option value="">Choose</option><option>Engineering</option><option>HR</option><option>Sales</option><option>Finance</option></select></label>
+      <label>Salary (₹)<input id="salary" type="number" min="1"></label>
+      <div><button id="submit" class="btn primary">Add employee</button> <button type="button" id="cancel" class="btn">Clear</button></div>
+    </form>
+  </section>
+  <section class="card">
+    <h2>Departments</h2>
+    <div id="departments" class="grid"></div>
+  </section>
+  <section class="card">
+    <h2>Employees</h2>
+    <div class="toolbar">
+      <input id="search" type="search" aria-label="Search employees">
+      <select id="sort" aria-label="Sort"><option value="id">Sort by ID</option><option value="name">Name A to Z</option><option value="salary-low">Salary: low to high</option><option value="salary-high">Salary: high to low</option></select>
+    </div>
+    <div class="scroll"><table><thead><tr><th>ID</th><th>Name</th><th>Role</th><th>Department</th><th>Salary</th><th>Actions</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p id="empty">No employees found.</p>
+  </section>
+  <section class="card">
+    <h2>Analytics</h2>
+    <h3>Employees by department</h3><div id="chart-count"></div>
+    <h3>Salary by department</h3><div id="chart-salary"></div>
+    <h3>Query status</h3><div id="chart-queries"></div>
+  </section>
+  <section class="card">
+    <h2>Employee queries</h2>
+    <form id="query-form" class="toolbar"><select id="query-employee" aria-label="Employee"></select><input id="query-text" aria-label="Query, at least 5 characters"><button class="btn primary">Raise query</button></form>
+    <ul id="query-list"></ul>
+  </section>
+</main>
+<div id="toasts" aria-live="polite"></div>
+<dialog id="dialog"><h2>Employee details</h2><p id="details"></p><form method="dialog"><button class="btn primary">Close</button></form></dialog>
+<script type="module" src="dist/main.js"></script>
+</body>
+</html>
